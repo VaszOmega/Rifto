@@ -71,12 +71,20 @@ td{border-top:1px solid var(--line);padding:10px}
 .ev span{font-size:14px;color:#DCE3F2}
 .hdr-right{display:flex;align-items:center;gap:12px}
 .btn-cta-sm{min-height:42px;font-size:18px;padding:0 18px}
-.carousel{position:relative;margin-top:24px;min-height:200px}
-.slide{display:none;animation:fade .5s ease}
-.slide.on{display:block}
+.carousel{position:relative;margin-top:24px;min-height:200px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:12px;scrollbar-width:thin}
+.slide{flex:0 0 calc(50% - 8px);scroll-snap-align:start;background:var(--panel);border:2px solid var(--org,#FFD600);border-radius:22px;padding:14px 18px 18px}
+.carousel.solo .slide{flex-basis:100%}
+@media (max-width:800px){.slide{flex-basis:88%}}
+.slide h1{font-size:clamp(34px,5vw,54px);margin:14px 0 10px}
+.slide .facts{margin:12px 0}
+.slide .fact b{font-size:20px}
+.slide .btn-mega{background:var(--org);min-height:60px;font-size:26px;padding:0 28px}
+.scroll-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 0}
+.scroll-nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--text);font-size:22px;cursor:pointer}
+.scroll-nav button:hover{border-color:var(--yel)}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.slide img.banner{display:block;width:100%;border-radius:20px;border:3px solid var(--cyan);margin:0;aspect-ratio:4/1;object-fit:cover}
-.slide .ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/1;border-radius:20px;border:3px dashed var(--line);background:linear-gradient(135deg,#1B1446,#0F2A4F);font-family:Anton,sans-serif;font-size:clamp(28px,5vw,56px);text-shadow:4px 4px 0 var(--navy)}
+.slide img.banner{display:block;width:100%;border-radius:14px;border:3px solid var(--cyan);margin:0;aspect-ratio:4/1;object-fit:cover}
+.slide .ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/1;border-radius:14px;border:3px dashed var(--line);background:linear-gradient(135deg,#1B1446,#0F2A4F);font-family:Anton,sans-serif;font-size:clamp(28px,5vw,56px);text-shadow:4px 4px 0 var(--navy)}
 .dots{display:flex;justify-content:center;gap:10px;margin:14px 0 0}
 .dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--yel);background:transparent;cursor:pointer;padding:0}
 .dots button.on{background:var(--yel)}
@@ -87,13 +95,33 @@ td{border-top:1px solid var(--line);padding:10px}
 .sticky-cta{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--yel);color:#0B0D10;text-align:center;font-family:Anton,sans-serif;font-size:24px;letter-spacing:1px;padding:14px;border-radius:16px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 @media (max-width:700px){.sticky-cta{display:block}.btn-cta-sm{display:none}body{padding-bottom:80px}}
 @media (prefers-reduced-motion:reduce){.btn-mega{animation:none}.slide{animation:none}}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(5,8,20,.82);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal .card{max-width:560px;width:100%;border:2px solid var(--yel);box-shadow:8px 8px 0 var(--navy)}
+.modal h2{margin-bottom:6px}
+.hint{color:var(--muted);font-size:12px;margin-top:4px}
+.oneclick{display:flex;flex-direction:column;gap:12px}
+.who{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.who b{font-size:16px}
+.linkbtn{background:none;border:0;color:var(--cyan);font:600 13px Poppins,sans-serif;cursor:pointer;padding:0;text-decoration:underline}
+.slide{--org:#FFD600}
+.slide img.banner{border-color:var(--org)}
+.slide h1 span{color:var(--org)}
+.slide .ph{border-color:var(--org)}
+.tag.org{background:var(--org,#FFD600);color:#0B0D10;border-color:transparent;font-weight:700}
+.picker button{--org:#FFD600}
+.picker button.on{border-color:var(--org);color:var(--org)}
+td.ck,th.ck{text-align:center;width:70px}
+td.ck input{width:22px;height:22px;cursor:pointer;accent-color:var(--yel)}
+tr.row-win td{background:#2A2306;color:var(--yel);font-weight:700}
+tr.row-out td{opacity:.45;text-decoration:line-through}
+tr.row-out td.ck{text-decoration:none;opacity:1}
 .hide{display:none!important}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px;margin-top:40px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .desc{font-size:16px;color:#DCE3F2;max-width:780px;margin:0 0 14px}
 .picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .picker button{background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font:600 14px Poppins,sans-serif;cursor:pointer}
-.picker button.on{border-color:var(--yel);color:var(--yel)}
+.picker button.on{border-color:var(--org,#FFD600);color:var(--org,#FFD600)}
 .hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .hist .card{padding:0;overflow:hidden}
 .hist img{display:block;width:100%;aspect-ratio:4/1;object-fit:cover}
@@ -120,14 +148,15 @@ input[type=datetime-local],input[type=url],input[type=file]{width:100%;min-heigh
 <main class="wrap">
 <section class="hero" aria-label="Eventos de esta semana">
 <div class="carousel" id="carousel"><p class="muted" style="padding-top:24px">Cargando eventos…</p></div>
-<div class="dots" id="dots"></div>
+<div class="scroll-nav hide" id="snav"><button type="button" id="prev" aria-label="Evento anterior">‹</button><span class="muted" id="dots">Desliza para ver todos los eventos de esta semana →</span><button type="button" id="next" aria-label="Evento siguiente">›</button></div>
 </section>
 
 <section class="grid">
 <div class="card yel" id="box">
+<span class="tag org hide" id="box-org" style="color:#0B0D10;display:inline-block;margin-bottom:10px"></span>
 <h2>TU INSCRIPCIÓN</h2>
 <div class="picker" id="picker"></div>
-<p class="muted" id="box-ev" style="margin:-6px 0 10px"></p>
+<p id="box-ev" style="margin:-6px 0 12px;font-weight:600"></p>
 <div id="st-loading" class="muted">Cargando…</div>
 <div id="st-none" class="hide"><p>No hay inscripciones abiertas en este momento. Atento al Discord.</p></div>
 <div id="st-out" class="hide">
@@ -135,21 +164,11 @@ input[type=datetime-local],input[type=url],input[type=file]{width:100%;min-heigh
 <button class="btn btn-discord" id="login">ENTRAR CON DISCORD</button>
 <p class="muted" style="margin-top:12px">Debes estar en el <a href="https://discord.com/invite/FDgKKSMRUa" target="_blank" rel="noopener">Discord de Rift of Rivals</a>.</p>
 </div>
-<form id="st-form" class="hide">
-<label for="f-rivals">Nombre en Marvel Rivals</label>
-<input type="text" id="f-rivals" required maxlength="40" placeholder="Tal como sale en el juego">
-<label for="f-rank">Rango máximo de las temporadas pasadas</label>
-<select id="f-rank" required>
-<option value="">Elige tu rango</option>
-<option value="eternidad_oaa">Eternidad / OAA</option><option value="celestial">Celestial</option>
-<option value="gran_maestro">Gran Maestro</option><option value="diamante">Diamante</option>
-<option value="platino">Platino</option><option value="oro_o_menos">Oro o menos</option>
-<option value="sin_ranked">No juego ranked</option>
-</select>
-<label class="check"><input type="checkbox" id="f-discord" required> Ya estoy en el Discord de Rift of Rivals y tengo los DMs abiertos.</label>
-<label class="check"><input type="checkbox" id="f-stream"> Puedo transmitir mi pantalla por Discord en mi sala.</label>
-<label class="check"><input type="checkbox" id="f-footage" required> Acepto que el organizador use el contenido grabado del evento en promociones y redes sociales.</label>
-<div style="margin-top:18px"><button class="btn btn-yel" id="send" type="submit">CONFIRMAR INSCRIPCIÓN</button></div>
+<form id="st-form" class="hide oneclick">
+<div class="who">Te inscribes como <b id="who-name"></b><br><span class="muted" id="who-meta"></span>
+<br><button type="button" class="linkbtn" id="edit-me">Cambiar mis datos</button></div>
+<label class="check" style="margin:0"><input type="checkbox" id="f-stream"> Puedo transmitir mi pantalla por Discord en mi sala.</label>
+<div><button class="btn btn-yel btn-mega" id="send" type="submit">¡INSCRIBIRME!</button></div>
 </form>
 <div id="st-in" class="hide">
 <div class="ok" id="in-msg"></div>
@@ -178,7 +197,8 @@ input[type=datetime-local],input[type=url],input[type=file]{width:100%;min-heigh
 <!-- PANEL DE ORGANIZADORES -->
 <section id="org" class="hide" style="margin-top:48px">
 <h2>PANEL DE ORGANIZADOR</h2>
-<p class="muted">Solo lo ven los organizadores. Cada uno edita solo sus eventos.</p>
+<p class="muted">Solo lo ven los organizadores. Puedes ver los inscritos de todos los eventos, pero cada uno edita solo los suyos.</p>
+<p class="err hide" id="o-ro" style="margin-bottom:12px">Este evento es de otro organizador: solo puedes ver sus inscritos.</p>
 <div class="card">
 <div class="org-grid">
 <div><label for="o-ev">Evento</label><select id="o-ev"></select></div>
@@ -188,7 +208,7 @@ input[type=datetime-local],input[type=url],input[type=file]{width:100%;min-heigh
 <div class="org-grid">
 <div><label for="o-title">Título (línea blanca)</label><input type="text" id="o-title" required maxlength="40" placeholder="GUERRA DE NIEVE"></div>
 <div><label for="o-sub">Subtítulo (línea amarilla)</label><input type="text" id="o-sub" maxlength="40" placeholder="EN JEFFLAND 2"></div>
-<div><label for="o-when">Fecha y hora (tu hora local)</label><input type="datetime-local" id="o-when" required></div>
+<div><label for="o-when">Fecha y hora (en la hora de tu computador)</label><input type="datetime-local" id="o-when" required></div>
 <div><label for="o-format">Tipo</label><select id="o-format"><option value="6v6">6v6</option><option value="18v18">18v18</option><option value="arcade">Arcade</option><option value="individual">Individual</option><option value="doom_match">Doom Match</option></select></div>
 <div><label for="o-flabel">Formato (texto que se muestra)</label><input type="text" id="o-flabel" maxlength="40" placeholder="4V4V4 · EQUIPOS DE 4"></div>
 <div><label for="o-prize">Premio</label><input type="text" id="o-prize" maxlength="40" placeholder="1.000 UNIDADES"></div>
@@ -202,12 +222,8 @@ input[type=datetime-local],input[type=url],input[type=file]{width:100%;min-heigh
 <img id="o-prev" class="prev hide" alt="Vista previa del banner">
 <label class="check"><input type="checkbox" id="o-active"> <b>Activo:</b> sale en la rotación de arriba y acepta inscripciones.</label>
 <label class="check"><input type="checkbox" id="o-done"> <b>Terminado:</b> pasa al historial de eventos pasados.</label>
-<div class="org-grid">
-<div><label for="o-att">Jugadores que llegaron (uno por línea)</label><textarea id="o-att" style="min-height:140px"></textarea>
-<button class="btn btn-ghost btn-sm" type="button" id="o-fill" style="margin-top:8px">Copiar desde los inscritos</button></div>
-<div><label for="o-win">Ganadores (uno por línea)</label><textarea id="o-win" style="min-height:140px"></textarea>
-<label for="o-note">Comentario del resultado (opcional)</label><input type="text" id="o-note" maxlength="120" placeholder="Campeón: Equipo Pingüinos Turbo 🐧⚡"></div>
-</div>
+<label for="o-note">Comentario del resultado (opcional)</label><input type="text" id="o-note" maxlength="120" placeholder="Campeón: Equipo Pingüinos Turbo 🐧⚡">
+<p class="hint">Quiénes llegaron y quiénes ganaron se marcan en la tabla de inscritos de abajo; el historial se arma solo.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center">
 <button class="btn btn-yel" type="submit" id="o-save">GUARDAR</button>
 <span class="muted" id="o-msg"></span>
@@ -216,11 +232,39 @@ input[type=datetime-local],input[type=url],input[type=file]{width:100%;min-heigh
 </div>
 
 <h2 style="margin-top:32px">INSCRITOS DEL EVENTO ELEGIDO</h2>
-<p class="muted">La lista negra se cruza por usuario de Discord.</p>
+<p class="muted">Todos parten como <b>Llegó</b>. Marca <b>Faltó</b> a quien no se presentó (se le suma una falta automáticamente) y <b>Ganó</b> a los campeones. El historial se actualiza solo.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><button class="btn btn-ghost btn-sm" id="csv">Descargar CSV</button><button class="btn btn-ghost btn-sm" id="reload">Actualizar</button></div>
-<div class="card" style="overflow-x:auto;padding:8px"><table><thead><tr><th>#</th><th>DISCORD</th><th>RIVALS</th><th>RANGO</th><th>STREAM</th><th>LISTA NEGRA</th><th>INSCRITO</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
+<div class="card" style="overflow-x:auto;padding:8px"><table><thead><tr><th>#</th><th class="ck">✅ LLEGÓ</th><th class="ck">❌ FALTÓ</th><th class="ck">🏆 GANÓ</th><th>DISCORD</th><th>RIVALS</th><th>UID</th><th>RANGO</th><th>STREAM</th><th>LISTA NEGRA</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
 </section>
 </main>
+
+<!-- PRIMERA VEZ: perfil del jugador -->
+<div class="modal hide" id="onb" role="dialog" aria-modal="true" aria-labelledby="onb-title">
+<form class="card" id="onb-form">
+<h2 id="onb-title">¡BIENVENID@ A RIFT OF RIVALS!</h2>
+<p class="muted" style="margin:0 0 6px">Completa tu perfil una sola vez. Después, inscribirte a cualquier evento es un clic.</p>
+<label for="p-name">Nombre en Marvel Rivals</label>
+<input type="text" id="p-name" required maxlength="40" placeholder="Tal como sale en el juego">
+<label for="p-uid">UID de Marvel Rivals</label>
+<input type="text" id="p-uid" required inputmode="numeric" maxlength="12" placeholder="Ej: 123456789">
+<p class="hint">Lo encuentras en tu perfil dentro del juego. Solo números. Lo comprobamos con los datos públicos de Marvel Rivals.</p>
+<label for="p-rank">Rango máximo de las temporadas pasadas</label>
+<select id="p-rank" required>
+<option value="">Elige tu rango</option>
+<option value="eternidad_oaa">Eternidad / OAA</option><option value="celestial">Celestial</option>
+<option value="gran_maestro">Gran Maestro</option><option value="diamante">Diamante</option>
+<option value="platino">Platino</option><option value="oro_o_menos">Oro o menos</option>
+<option value="sin_ranked">No juego ranked</option>
+</select>
+<label class="check"><input type="checkbox" id="p-discord" required> Estoy en el Discord de Rift of Rivals y tengo los DMs abiertos.</label>
+<label class="check"><input type="checkbox" id="p-rules" required> <span>Acepto las <a id="p-rules-link" href="#" target="_blank" rel="noopener">reglas del servidor</a>, incluido que los organizadores usen el contenido grabado de los eventos en promociones y redes sociales.</span></label>
+<div id="onb-err" class="err hide" style="margin-top:12px"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center">
+<button class="btn btn-yel" type="submit" id="onb-save">GUARDAR Y CONTINUAR</button>
+<button class="btn btn-ghost btn-sm hide" type="button" id="onb-close">Cancelar</button>
+</div>
+</form>
+</div>
 
 <footer><div class="wrap">
 <span>¿Problemas con la página? Usa el <a id="backup" href="#" target="_blank" rel="noopener">formulario de respaldo</a>.</span>
@@ -233,7 +277,7 @@ const CONFIG = {
   SUPABASE_URL: 'https://jdiaydwbszwwdvjjwwuq.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_kna88FOg_LmH6A8pZPODIg_QKPMyhrM',   // clave pública (publishable)
   FORM_RESPALDO: 'https://forms.gle/xPnJgqUhHHJ7n7YA9',
-  ROTACION_SEG: 7,
+  REGLAS: 'https://discord.com/invite/FDgKKSMRUa',   // link al canal de reglas del Discord (clic derecho en el canal › Copiar enlace)
 };
 /* =================================================== */
 </script>
