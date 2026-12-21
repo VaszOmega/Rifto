@@ -170,7 +170,20 @@ $('logout').onclick = async () => { await sb.auth.signOut(); location.reload(); 
 $('st-form').onsubmit = async (e) => {
   e.preventDefault(); err('');
   if (!perfilCompleto()) { openOnb(false); return; }
-  if (profile?.uid_verified === false) { openOnb(true); $('onb-err').textContent = 'Tu nombre y UID no coinciden con Marvel Rivals. Corrígelos para poder inscribirte.'; show('onb-err', true); return; }
+  if (profile?.uid_verified !== true) {
+    $('send').disabled = true; $('send').textContent = 'COMPROBANDO TU UID…';
+    let estado = null;
+    try { const { data } = await sb.functions.invoke('verificar-uid', { method: 'POST' }); estado = data?.estado ?? null; } catch (x) {}
+    $('send').disabled = false; $('send').textContent = '¡INSCRIBIRME!';
+    await refresh();
+    if (estado !== true) {
+      openOnb(true);
+      $('onb-err').textContent = estado === false
+        ? 'Tu nombre y UID no coinciden con Marvel Rivals. Corrígelos para poder inscribirte.'
+        : 'No pudimos comprobar tu UID en este momento. Intenta de nuevo en unos minutos.';
+      show('onb-err', true); return;
+    }
+  }
   $('send').disabled = true;
   const { error } = await sb.from('registrations').insert({
     event_id: ev.id, profile_id: user.id, source: 'web',
@@ -208,9 +221,10 @@ $('onb-form').onsubmit = async (e) => {
   let estado = null;
   try { const { data } = await sb.functions.invoke('verificar-uid', { method: 'POST' }); estado = data?.estado ?? null; } catch (x) { estado = null; }
   $('onb-save').textContent = 'GUARDAR Y CONTINUAR'; $('onb-save').disabled = false;
-  if (estado === false) { await refresh(); show('onb', true); return bad('No encontramos ese nombre con ese UID en Marvel Rivals. Revisa que ambos estén escritos tal cual salen en el juego.'); }
-  show('onb', false); await refresh();
-  if (estado === null) err('Guardamos tu perfil, pero no pudimos comprobar tu UID ahora. Puedes inscribirte igual: un organizador lo revisará.');
+  await refresh();
+  if (estado === false) { show('onb', true); return bad('No encontramos ese nombre con ese UID en Marvel Rivals. Revisa que ambos estén escritos tal cual salen en el juego.'); }
+  if (estado !== true) { show('onb', true); return bad('Guardamos tus datos, pero no pudimos comprobar tu UID en este momento. Intenta de nuevo en unos minutos.'); }
+  show('onb', false);
 };
 
 $('cancel').onclick = async () => {
