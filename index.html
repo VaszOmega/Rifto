@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift of Rivals — Eventos de Marvel Rivals</title>
+<meta name="description" content="Torneo 4v4v4 de Marvel Rivals en Jeffland. Sábado 26 de diciembre, 9:00 PM Chile / 6:00 PM México.">
+<meta property="og:title" content="❄️ Guerra de Nieve en Jeffland 2 · Rift of Rivals">
+<meta property="og:description" content="Torneo 4v4v4 · Sáb 26 dic · 9:00 PM CL / 6:00 PM MX · 1.000 Unidades por jugador del equipo campeón">
+<meta property="og:image" content="https://rift-of-rivals.vercel.app/assets/promo_jeffland2.jpg">
+<meta name="theme-color" content="#FFD600">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0B1430;--panel:#121E3D;--line:#24345E;--text:#F5F7FB;--muted:#B3BDD3;--yel:#FFD600;--navy:#262A64;--cyan:#50DCFF;--ok:#8CF0B5;--warn:#FFC266;--bad:#FF8A95}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--yel)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#0A1129}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{font-family:Anton,sans-serif;font-size:28px;color:var(--text);text-decoration:none;text-shadow:3px 3px 0 var(--navy)}
+.logo span{color:var(--yel)}
+.me{display:flex;align-items:center;gap:10px;font-size:14px}
+.me img{width:34px;height:34px;border-radius:50%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;font-family:Anton,sans-serif;font-size:22px;letter-spacing:1px;text-decoration:none;border:0;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-yel{background:var(--yel);color:#0B0D10}.btn-yel:hover{background:#FFE55C}
+.btn-ghost{background:transparent;color:var(--text);border:2px solid var(--line);font-size:18px}.btn-ghost:hover{border-color:var(--cyan)}
+.btn-discord{background:#5865F2;color:#fff}
+.btn-sm{min-height:40px;font-size:14px;padding:0 14px;font-family:Poppins,sans-serif;font-weight:600;letter-spacing:0}
+.hero img.banner{display:block;width:100%;border-radius:20px;border:3px solid var(--cyan);margin-top:24px}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(44px,8vw,80px);line-height:1;margin:24px 0 16px;text-shadow:6px 6px 0 var(--navy)}
+h1 span{color:var(--yel)}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:34px;margin:0 0 14px;text-shadow:4px 4px 0 var(--navy)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tag.hot{background:var(--yel);color:#0B0D10;border-color:var(--yel)}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.fact{background:#0B0D10;border-radius:16px;padding:14px 20px}
+.fact b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:26px;text-shadow:3px 3px 0 #5F5ADC}
+.fact small{color:var(--muted);font-size:13px}
+.fact.prize b{color:var(--yel);text-shadow:3px 3px 0 var(--navy)}
+.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:32px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card.yel{border:2px solid var(--yel)}
+.card ul{margin:0;padding-left:20px}.card li{margin:6px 0}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:0 14px;font:inherit}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:12px}
+.check input{width:20px;height:20px;margin-top:2px;flex:0 0 20px}
+.ok{background:#12301F;border:1px solid #2FA866;color:var(--ok);border-radius:12px;padding:12px 16px;font-weight:600}
+.err{background:#3A1218;border:1px solid #8A2A35;color:var(--bad);border-radius:12px;padding:12px 16px;font-weight:600}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.chip span{color:var(--muted);font-size:12px}
+.chip.sub{opacity:.7;border:1px dashed var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+th{text-align:left;color:var(--muted);font-size:12px;padding:10px}
+td{border-top:1px solid var(--line);padding:10px}
+.flag{border-radius:999px;padding:3px 10px;font-weight:600;font-size:12px}
+.flag.warn{background:#3A2A10;color:var(--warn)}.flag.bad{background:#3A1218;color:var(--bad)}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:28px 0 8px}
+.ev{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--text);text-decoration:none}
+.ev:hover{border-color:var(--cyan)}
+.ev.me-ev{border:2px solid var(--yel)}
+.ev small{color:var(--muted);font-size:12px;font-weight:600}
+.ev b{font-family:Anton,sans-serif;font-weight:400;font-size:22px}
+.ev span{font-size:14px;color:#DCE3F2}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.btn-cta-sm{min-height:42px;font-size:18px;padding:0 18px}
+.carousel{position:relative;margin-top:24px;min-height:200px}
+.slide{display:none;animation:fade .5s ease}
+.slide.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide img.banner{display:block;width:100%;border-radius:20px;border:3px solid var(--cyan);margin:0;aspect-ratio:4/1;object-fit:cover}
+.slide .ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/1;border-radius:20px;border:3px dashed var(--line);background:linear-gradient(135deg,#1B1446,#0F2A4F);font-family:Anton,sans-serif;font-size:clamp(28px,5vw,56px);text-shadow:4px 4px 0 var(--navy)}
+.dots{display:flex;justify-content:center;gap:10px;margin:14px 0 0}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--yel);background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:var(--yel)}
+.btn-mega{min-height:72px;font-size:32px;padding:0 40px;border-radius:18px;box-shadow:6px 6px 0 var(--navy);animation:pulse 1.6s ease-in-out infinite}
+.btn-mega:hover{animation:none;transform:translateY(-2px)}
+@keyframes pulse{0%,100%{box-shadow:6px 6px 0 var(--navy),0 0 0 0 rgba(255,214,0,.55)}50%{box-shadow:6px 6px 0 var(--navy),0 0 0 14px rgba(255,214,0,0)}}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0 4px}
+.sticky-cta{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--yel);color:#0B0D10;text-align:center;font-family:Anton,sans-serif;font-size:24px;letter-spacing:1px;padding:14px;border-radius:16px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@media (max-width:700px){.sticky-cta{display:block}.btn-cta-sm{display:none}body{padding-bottom:80px}}
+@media (prefers-reduced-motion:reduce){.btn-mega{animation:none}.slide{animation:none}}
+.hide{display:none!important}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px;margin-top:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.desc{font-size:16px;color:#DCE3F2;max-width:780px;margin:0 0 14px}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.picker button{background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font:600 14px Poppins,sans-serif;cursor:pointer}
+.picker button.on{border-color:var(--yel);color:var(--yel)}
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.hist .card{padding:0;overflow:hidden}
+.hist img{display:block;width:100%;aspect-ratio:4/1;object-fit:cover}
+.hist .in{padding:16px 18px}
+.hist h3{font-family:Anton,sans-serif;font-weight:400;font-size:24px;margin:0 0 2px}
+.hist details{margin-top:10px}.hist summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--cyan)}
+.win{background:#2A2306;border:1px solid #6B5A0E;color:var(--yel);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;margin-top:10px}
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 16px}
+textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:10px 14px;font:inherit}
+input[type=datetime-local],input[type=url],input[type=file]{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:8px 14px;font:inherit}
+.prev{max-width:100%;max-height:200px;border-radius:12px;margin-top:8px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="./">RIFT <span>OF RIVALS</span></a>
+<div class="hdr-right">
+<a class="btn btn-yel btn-cta-sm" href="#box">INSCRIBIRME</a>
+<div id="me" class="me hide"><img id="me-avatar" alt=""><b id="me-name"></b><button class="btn btn-ghost btn-sm" id="logout">Salir</button></div>
+</div>
+</div></header>
+<a class="sticky-cta" id="sticky" href="#box">¡INSCRÍBETE GRATIS! ✍️</a>
+
+<main class="wrap">
+<section class="hero" aria-label="Eventos de esta semana">
+<div class="carousel" id="carousel"><p class="muted" style="padding-top:24px">Cargando eventos…</p></div>
+<div class="dots" id="dots"></div>
+</section>
+
+<section class="grid">
+<div class="card yel" id="box">
+<h2>TU INSCRIPCIÓN</h2>
+<div class="picker" id="picker"></div>
+<p class="muted" id="box-ev" style="margin:-6px 0 10px"></p>
+<div id="st-loading" class="muted">Cargando…</div>
+<div id="st-none" class="hide"><p>No hay inscripciones abiertas en este momento. Atento al Discord.</p></div>
+<div id="st-out" class="hide">
+<p>Entra con tu cuenta de Discord para inscribirte. Toma 1 minuto.</p>
+<button class="btn btn-discord" id="login">ENTRAR CON DISCORD</button>
+<p class="muted" style="margin-top:12px">Debes estar en el <a href="https://discord.com/invite/FDgKKSMRUa" target="_blank" rel="noopener">Discord de Rift of Rivals</a>.</p>
+</div>
+<form id="st-form" class="hide">
+<label for="f-rivals">Nombre en Marvel Rivals</label>
+<input type="text" id="f-rivals" required maxlength="40" placeholder="Tal como sale en el juego">
+<label for="f-rank">Rango máximo de las temporadas pasadas</label>
+<select id="f-rank" required>
+<option value="">Elige tu rango</option>
+<option value="eternidad_oaa">Eternidad / OAA</option><option value="celestial">Celestial</option>
+<option value="gran_maestro">Gran Maestro</option><option value="diamante">Diamante</option>
+<option value="platino">Platino</option><option value="oro_o_menos">Oro o menos</option>
+<option value="sin_ranked">No juego ranked</option>
+</select>
+<label class="check"><input type="checkbox" id="f-discord" required> Ya estoy en el Discord de Rift of Rivals y tengo los DMs abiertos.</label>
+<label class="check"><input type="checkbox" id="f-stream"> Puedo transmitir mi pantalla por Discord en mi sala.</label>
+<label class="check"><input type="checkbox" id="f-footage" required> Acepto que el organizador use el contenido grabado del evento en promociones y redes sociales.</label>
+<div style="margin-top:18px"><button class="btn btn-yel" id="send" type="submit">CONFIRMAR INSCRIPCIÓN</button></div>
+</form>
+<div id="st-in" class="hide">
+<div class="ok" id="in-msg"></div>
+<p class="muted" id="in-detail" style="margin-top:12px"></p>
+<button class="btn btn-ghost btn-sm" id="cancel">Cancelar mi inscripción</button>
+</div>
+<div id="msg-err" class="err hide" style="margin-top:12px"></div>
+</div>
+
+<div class="card">
+<h2>CÓMO FUNCIONA</h2>
+<ul>
+<li>Entras con Discord y te inscribes en 1 minuto. La próxima vez tus datos ya quedan guardados.</li>
+<li>Te inscribes solo; los organizadores arman equipos balanceados por rango.</li>
+<li>Los equipos y el formato se publican en el Discord antes del evento.</li>
+<li>Los premios se entregan por DM después del evento.</li>
+</ul>
+</div>
+</section>
+
+<section id="historial" style="margin-top:40px">
+<h2>EVENTOS PASADOS</h2>
+<div class="hist" id="hist"><p class="muted">Cargando…</p></div>
+</section>
+
+<!-- PANEL DE ORGANIZADORES -->
+<section id="org" class="hide" style="margin-top:48px">
+<h2>PANEL DE ORGANIZADOR</h2>
+<p class="muted">Solo lo ven los organizadores. Cada uno edita solo sus eventos.</p>
+<div class="card">
+<div class="org-grid">
+<div><label for="o-ev">Evento</label><select id="o-ev"></select></div>
+<div><label for="o-org">Organizador</label><select id="o-org"></select></div>
+</div>
+<form id="o-form">
+<div class="org-grid">
+<div><label for="o-title">Título (línea blanca)</label><input type="text" id="o-title" required maxlength="40" placeholder="GUERRA DE NIEVE"></div>
+<div><label for="o-sub">Subtítulo (línea amarilla)</label><input type="text" id="o-sub" maxlength="40" placeholder="EN JEFFLAND 2"></div>
+<div><label for="o-when">Fecha y hora (tu hora local)</label><input type="datetime-local" id="o-when" required></div>
+<div><label for="o-format">Tipo</label><select id="o-format"><option value="6v6">6v6</option><option value="18v18">18v18</option><option value="arcade">Arcade</option><option value="individual">Individual</option><option value="doom_match">Doom Match</option></select></div>
+<div><label for="o-flabel">Formato (texto que se muestra)</label><input type="text" id="o-flabel" maxlength="40" placeholder="4V4V4 · EQUIPOS DE 4"></div>
+<div><label for="o-prize">Premio</label><input type="text" id="o-prize" maxlength="40" placeholder="1.000 UNIDADES"></div>
+<div><label for="o-pnote">Detalle del premio</label><input type="text" id="o-pnote" maxlength="60" placeholder="Por jugador del equipo campeón"></div>
+<div><label for="o-link">Link externo (opcional)</label><input type="url" id="o-link" placeholder="Vacío = se inscriben en esta página"></div>
+</div>
+<label for="o-desc">Párrafo del evento</label>
+<textarea id="o-desc" maxlength="600" placeholder="Cuenta de qué se trata, en 2 o 3 frases."></textarea>
+<label for="o-img">Imagen (banner horizontal, ideal 1600×400)</label>
+<input type="file" id="o-img" accept="image/png,image/jpeg,image/webp">
+<img id="o-prev" class="prev hide" alt="Vista previa del banner">
+<label class="check"><input type="checkbox" id="o-active"> <b>Activo:</b> sale en la rotación de arriba y acepta inscripciones.</label>
+<label class="check"><input type="checkbox" id="o-done"> <b>Terminado:</b> pasa al historial de eventos pasados.</label>
+<div class="org-grid">
+<div><label for="o-att">Jugadores que llegaron (uno por línea)</label><textarea id="o-att" style="min-height:140px"></textarea>
+<button class="btn btn-ghost btn-sm" type="button" id="o-fill" style="margin-top:8px">Copiar desde los inscritos</button></div>
+<div><label for="o-win">Ganadores (uno por línea)</label><textarea id="o-win" style="min-height:140px"></textarea>
+<label for="o-note">Comentario del resultado (opcional)</label><input type="text" id="o-note" maxlength="120" placeholder="Campeón: Equipo Pingüinos Turbo 🐧⚡"></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center">
+<button class="btn btn-yel" type="submit" id="o-save">GUARDAR</button>
+<span class="muted" id="o-msg"></span>
+</div>
+</form>
+</div>
+
+<h2 style="margin-top:32px">INSCRITOS DEL EVENTO ELEGIDO</h2>
+<p class="muted">La lista negra se cruza por usuario de Discord.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><button class="btn btn-ghost btn-sm" id="csv">Descargar CSV</button><button class="btn btn-ghost btn-sm" id="reload">Actualizar</button></div>
+<div class="card" style="overflow-x:auto;padding:8px"><table><thead><tr><th>#</th><th>DISCORD</th><th>RIVALS</th><th>RANGO</th><th>STREAM</th><th>LISTA NEGRA</th><th>INSCRITO</th></tr></thead><tbody id="admin-rows"></tbody></table></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<span>¿Problemas con la página? Usa el <a id="backup" href="#" target="_blank" rel="noopener">formulario de respaldo</a>.</span>
+<span><a href="https://twitch.tv/vaszomega" target="_blank" rel="noopener">twitch.tv/vaszomega</a> · <a href="https://twitch.tv/hishattered" target="_blank" rel="noopener">twitch.tv/hishattered</a></span>
+</div></footer>
+
+<script>
+/* ================== CONFIGURACIÓN ================== */
+const CONFIG = {
+  SUPABASE_URL: 'https://jdiaydwbszwwdvjjwwuq.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_kna88FOg_LmH6A8pZPODIg_QKPMyhrM',   // clave pública (publishable)
+  FORM_RESPALDO: 'https://forms.gle/xPnJgqUhHHJ7n7YA9',
+  ROTACION_SEG: 7,
+};
+/* =================================================== */
+</script>
+<script src="app.js"></script>
+</body>
+</html>
